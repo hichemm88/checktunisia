@@ -74,7 +74,7 @@ export const DocsApiPage = () => {
         <header>
           <h1 className="font-display text-3xl font-bold text-qayed-encre">API publique Qayed v1</h1>
           <p className="mt-1 text-xs text-qayed-fiche">
-            Version 1.2.0 — hôte <code>{PUBLIC_API_ORIGIN}</code> (API et widget). N'utilisez pas{' '}
+            Version 1.2.1 — hôte <code>{PUBLIC_API_ORIGIN}</code> (API et widget). N'utilisez pas{' '}
             <code>https://qayed.tn</code>, qui redirige vers le site vitrine et ne sert aucune API.
           </p>
           <p className="mt-2 text-qayed-fiche">
@@ -323,6 +323,16 @@ window.addEventListener('message', (event) => {
           <p className="text-xs text-qayed-fiche">
             Format d'erreur uniforme : <code>&#123;"error":&#123;"code","message","doc_url"&#125;&#125;</code>.
           </p>
+        </section>
+
+        <section className="space-y-3">
+          <h2 className="font-display text-xl font-bold text-qayed-encre">Correctif 1.2.1</h2>
+          <p className="text-sm text-qayed-fiche">Aucun champ ni valeur ajouté ou retiré ; calcul corrigé :</p>
+          <ul className="list-disc list-inside space-y-1 text-sm text-qayed-encre">
+            <li><code>delivery_status</code> s'agrège par voyageur : un voyageur est transmis dès qu'un de ses envois a abouti, quel que soit le destinataire. <code>sent</code> : chaque voyageur transmis ; <code>failed</code> : un voyageur sans aucun envoi abouti, tous en échec définitif ; <code>pending</code> : sinon ; <code>not_applicable</code> : test, brouillon, ou aucun envoi possible.</li>
+            <li><code>authority_status</code> en découle (<code>relayed</code> ⇔ <code>sent</code>, <code>unavailable</code> ⇔ <code>failed</code>) et ne le contredit plus. Champ conservé pour compatibilité : fiez-vous à <code>delivery_status</code>.</li>
+            <li>Un <code>failed</code> ne redevient <code>sent</code> qu'après une relance : il n'y a pas de relance automatique d'un échec définitif. Relisez <code>GET /v1/fiches/&#123;fiche_id&#125;</code>.</li>
+          </ul>
         </section>
 
         <section className="space-y-3">
